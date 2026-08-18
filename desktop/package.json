@@ -19,7 +19,6 @@
     "appId": "studio.anegg.desktop",
     "productName": "An Egg",
     "asar": true,
-    "electronDist": "node_modules/electron/dist",
     "directories": {
       "output": "release"
     },
