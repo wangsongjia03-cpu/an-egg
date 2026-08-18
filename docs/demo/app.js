@@ -47,26 +47,109 @@ const RECORDS = [
 ];
 
 const QUOTES = [
-  { text: "有花就开。", source: "《纯妹妹》" },
-  { text: "谁去明天遇见我。", source: "《珠玉》" },
-  { text: "光是遇见过。", source: "《光波》" },
-  { text: "每一片与众不同的云彩。", source: "《永不失联的爱》" },
-  { text: "还有什么更好的。", source: "《还有什么更好的》" },
-  { text: "总有人与我同舞。", source: "《在夜里跳舞》" },
-  { text: "相信去爱，只需要有勇气。", source: "《多少的光阴》" },
-  { text: "只要你回头我就一直在。", source: "《另一种答案》" },
-  { text: "别遮住善意的光。", source: "《分身》" },
-  { text: "手有花香，就有邂逅。", source: "《还你茉莉》" },
-  { text: "不合拍也没问题。", source: "《还你茉莉》" },
+  {"text": "dear friend 昨晚梦见你 我唱着一首歌", "source": "《dear friend》"},
+  {"text": "世界的绮丽在我们眼前绽开 可能性是无限 眼睛是万花筒", "source": "《dear friend》"},
+  {"text": "追逐着斑斓 追逐着幻觉 追逐着沮丧 追逐着希望 你我就是绮丽", "source": "《dear friend》"},
+  {"text": "想起你我相遇之日 还宛若孩童呢", "source": "《dear friend》"},
+  {"text": "谁去明天遇见我 别让今天叫住我了", "source": "《珠玉》"},
+  {"text": "珠玉早沉浮在泥沙", "source": "《珠玉》"},
+  {"text": "Embraced by love 听见你的气息 这世界琐碎的东西 平凡的事情 遇见你 满是新意", "source": "《爱里》"},
+  {"text": "也许 每个误会都暗藏了风景 环绕过你的四季 懂得什么最该珍惜", "source": "《爱里》"},
+  {"text": "被爱的人爱着 幸福让人眩晕", "source": "《爱里》"},
+  {"text": "来得好着急 都不得已 一路有错过 越不能停", "source": "《光波》"},
+  {"text": "走得多揪心 霜就有多清 好在有错过 认得伤心", "source": "《光波》"},
+  {"text": "任旅途多花意 也牵着荆棘相许 盼着破碎长成私语 暗里轻盈", "source": "《光波》"},
+  {"text": "谁愿未风先雨 谁在雨过天晴", "source": "《光波》"},
+  {"text": "绕起我们的光波 不闪不躲 哪怕不安里 也有辽阔", "source": "《光波》"},
+  {"text": "初见你的小山坡 烟火不算多", "source": "《光波》"},
+  {"text": "光是遇见过 已是最美丽的诗歌", "source": "《光波》"},
+  {"text": "谁说黑不分明 谁说水不悬停 夺眶的除了泪 还有生的肯定", "source": "《光波》"},
+  {"text": "亲爱的你躲在哪里发呆 有什么心事还无法释怀", "source": "《永不失联的爱》"},
+  {"text": "每一片与众不同的云彩，都需要找到天空去存在", "source": "《永不失联的爱》"},
+  {"text": "你给我这一辈子都不想失联的爱，相信爱的征途就是星辰大海", "source": "《永不失联的爱》"},
+  {"text": "落了泪 就升繁花 大地铺满 毫无征兆的百感交集 在暖冬 冷夏", "source": "《还有什么更好的》"},
+  {"text": "还有什么更好的", "source": "《还有什么更好的》"},
+  {"text": "何必心存侥幸 何必太羞耻 犹犹豫豫会老的", "source": "《我表示理解》"},
+  {"text": "我表示理解 哪怕有眼泪找不着北", "source": "《我表示理解》"},
+  {"text": "我们不清不楚的感动 眼眶红过就有始有终", "source": "《我表示理解》"},
+  {"text": "妈妈说拥有爱 当然就很好 没有又能怎么呢", "source": "《我表示理解》"},
+  {"text": "只要 亲吻一分钟 就昏迷一分钟", "source": "《我表示理解》"},
+  {"text": "如果还没到时候 现在就是时候 哪有什么 从前以后", "source": "《我表示理解》"},
+  {"text": "鼻子耳朵眼睛 自己会思考 没有什么想不通", "source": "《我表示理解》"},
+  {"text": "我管不住我不期待 管不住自己不愉快 管不住自己一想到你 就惊天又动 地地想到爱", "source": "《我管不住我自己》"},
+  {"text": "其实天地都还在 其实谁都没走开 爱猜谜的人才摇摆", "source": "《我管不住我自己》"},
+  {"text": "可是你一笑得无害又无赖 我明明还算清楚的脑袋 又在瞒天过海 忍不住 想一些未来", "source": "《我管不住我自己》"},
+  {"text": "只是空气渐冷的时候 我会想到你 再想到我不能", "source": "《假如我们还爱着》"},
+  {"text": "绝口不提 故事的最后 还是差一点 还是没有实现", "source": "《假如我们还爱着》"},
+  {"text": "假如你还爱着我 爱有多好呢 你会赶在日暮之前 回到我身边", "source": "《假如我们还爱着》"},
+  {"text": "假如我还爱着你 我又说远了", "source": "《假如我们还爱着》"},
+  {"text": "谁也不许太可怜 我们的相处 已经还给时间", "source": "《假如我们还爱着》"},
+  {"text": "有一生相处 我们还有时间", "source": "《假如我们还爱着》"},
+  {"text": "有声音突然在我脑海里面", "source": "《向日葵朝着夜》"},
+  {"text": "蔚蓝的天我要飞得很远 飞到盼望的人看不见", "source": "《向日葵朝着夜》"},
+  {"text": "幸好我们的心拧成一片一片一片", "source": "《向日葵朝着夜》"},
+  {"text": "明年的向日葵请你晚开一点 这样我才有时间朝着夜追", "source": "《向日葵朝着夜》"},
+  {"text": "也许是晚出生的我这么 不会交际 不会热情 聊天不会", "source": "《向日葵朝着夜》"},
+  {"text": "随着命运挑战挑战我 然后花就开到一样多", "source": "《向日葵朝着夜》"},
+  {"text": "应该炫耀我们手指上 长了茧", "source": "《向日葵朝着夜》"},
+  {"text": "潜入了大海里 我笑着看着你", "source": "《爱我的时候》"},
+  {"text": "这是我的决定 决定把我们变成美好的记忆", "source": "《爱我的时候》"},
+  {"text": "争吵时我都不会走 我不会放开你的手", "source": "《爱我的时候》"},
+  {"text": "是夜晚太安静 让我又想到你", "source": "《爱我的时候》"},
+  {"text": "有一种世界 景色 俨然那么美", "source": "《七彩光》"},
+  {"text": "有一种原谅 不为 黑白而生长", "source": "《七彩光》"},
+  {"text": "啊 叹息着明媚 啊 空无着生辉", "source": "《七彩光》"},
+  {"text": "总有人在乎 总有人羡慕 总有人与我同舞", "source": "《在夜里跳舞》"},
+  {"text": "一场美梦对不对 一句可惜会不会 其实没什么可贵", "source": "《在夜里跳舞》"},
+  {"text": "永远都记得 最初的自己 相信去爱 只需要有勇气", "source": "《多少的光阴》"},
+  {"text": "骄傲的 日夜驻守 用心追赶天晴", "source": "《多少的光阴》"},
+  {"text": "多少的光阴 成全了潮汐的呓语 饱受着 却沧桑不起", "source": "《多少的光阴》"},
+  {"text": "爱 要多少遗憾 来澄清 人 陪回忆 纠缠着前行", "source": "《多少的光阴》"},
+  {"text": "哪怕在 背影里 追着最初的自己 总会在 盼望里 牵起最初的自己", "source": "《多少的光阴》"},
+  {"text": "我穿越汹涌的人海 我穿过云层里的山脉", "source": "《另一种答案》"},
+  {"text": "我不想在岸边等待 我泳进你眼睛里的海", "source": "《另一种答案》"},
+  {"text": "你没说的 我都明白 只要你回头我就一直在", "source": "《另一种答案》"},
+  {"text": "让整个世界都听到我们的存在", "source": "《另一种答案》"},
+  {"text": "暖风吹 不识愁滋味 百转千回 怪陶醉", "source": "《纯妹妹》"},
+  {"text": "天怪乖 地怪乖 可爱可爱 有花就开", "source": "《纯妹妹》"},
+  {"text": "好明媚 没寐美玫眉 行云伴流水 配一对", "source": "《纯妹妹》"},
+  {"text": "人的成长 不过就是 用心交换阵痛一场", "source": "《分身》"},
+  {"text": "别让心底的柔软坚强 让该原谅的都被原谅", "source": "《分身》"},
+  {"text": "事事无常 你来我往 就当做一场人生课堂 别遮住善意的光 别被分身隐藏", "source": "《分身》"},
+  {"text": "我们交换吧 姓氏背后的辽阔", "source": "《还你茉莉》"},
+  {"text": "借我借我 你的沙丘 我采茉莉还给你", "source": "《还你茉莉》"},
+  {"text": "相信风 有风的曲折 尘埃有 它的骨骼", "source": "《还你茉莉》"},
+  {"text": "不在意 多远距离 手有花香 就有邂逅", "source": "《还你茉莉》"},
+  {"text": "各有杰作各有平仄 不押韵也没关系 各有涟漪各有花火 不合拍也没问题", "source": "《还你茉莉》"},
+  {"text": "冬天路过 谁的河流 一样一样 会结冰", "source": "《还你茉莉》"},
+  {"text": "就让我 让我听见你 借给我你的潮汐", "source": "《还你茉莉》"},
 ];
 
 const PET_PHRASES = [
-  "你戳到我啦。",
-  "完成一点点，也值得记住。",
-  "先做眼前的一小步吧。",
-  "今天又孵化了一点勇敢。",
-  "我会一直待在这里。",
-  "光是遇见过，就很好。",
+  "谁去明天遇见我，别让今天叫住我了。",
+  "珠玉早沉浮在泥沙。",
+  "被爱的人爱着，幸福让人眩晕。",
+  "谁愿未风先雨，谁在雨过天晴。",
+  "光是遇见过，已是最美丽的诗歌。",
+  "每一片与众不同的云彩，都需要找到天空去存在。",
+  "我表示理解，哪怕有眼泪找不着北。",
+  "鼻子耳朵眼睛，自己会思考，没有什么想不通。",
+  "其实天地都还在，其实谁都没走开。",
+  "有一生相处，我们还有时间。",
+  "幸好我们的心拧成一片一片一片。",
+  "应该炫耀我们手指上长了茧。",
+  "这是我的决定，决定把我们变成美好的记忆。",
+  "总有人在乎，总有人羡慕，总有人与我同舞。",
+  "永远都记得最初的自己，相信去爱只需要有勇气。",
+  "你没说的我都明白，只要你回头我就一直在。",
+  "天怪乖，地怪乖，可爱可爱，有花就开。",
+  "人的成长，不过就是用心交换阵痛一场。",
+  "别遮住善意的光。",
+  "相信风有风的曲折，尘埃有它的骨骼。",
+  "手有花香，就有邂逅。",
+  "不押韵也没关系，不合拍也没问题。",
+  "我们交换吧，姓氏背后的辽阔。",
+  "就让我听见你，借给我你的潮汐。",
 ];
 
 const MOOD_PHRASES = {
@@ -523,7 +606,7 @@ function useIslandItem(item) {
   effect.animate([{ transform: "scale(.2) rotate(-15deg)", opacity: 0 }, { transform: "scale(1.08) rotate(3deg)", opacity: 1 }, { transform: "scale(1)", opacity: 1 }], { duration: 600 });
   byId("island-message").textContent = item.message;
   const particles = byId("island-particles");
-  particles.innerHTML = Array.from({ length: 7 }, (_, index) => `<span class="particle" style="left:${42 + Math.random() * 28}%;top:${48 + Math.random() * 19}%;animation-delay:${index * 45}ms">${item.type === "food" ? "♡" : "✦"}</span>`).join("");
+  particles.innerHTML = Array.from({ length: 7 }, (_, index) => `<span class="particle" style="left:${39 + Math.random() * 24}%;top:${31 + Math.random() * 20}%;animation-delay:${index * 45}ms">${item.type === "food" ? "♡" : "✦"}</span>`).join("");
   setTimeout(() => { effect.hidden = true; particles.innerHTML = ""; }, 2600);
 }
 
@@ -811,8 +894,9 @@ async function drawPolaroid() {
   let photoBox; let cardBox;
   if (selectedFrame === "1") { drawRecord(context, 190, 520, 235); cardBox = { x: 245, y: 70, w: 610, h: 955 }; }
   else if (selectedFrame === "2") { cardBox = { x: 75, y: 70, w: 750, h: 950 }; }
-  else { cardBox = { x: 90, y: 55, w: 720, h: 980 }; drawStar(context, 105, 112, 75); }
+  else { cardBox = { x: 90, y: 55, w: 720, h: 980 }; }
   context.fillStyle = "rgba(41,39,32,.12)"; context.fillRect(cardBox.x + 14, cardBox.y + 16, cardBox.w, cardBox.h); context.fillStyle = "#fffefa"; context.fillRect(cardBox.x, cardBox.y, cardBox.w, cardBox.h);
+  if (selectedFrame === "3") drawStar(context, 105, 112, 75);
   if (selectedFrame === "2") { context.save(); context.translate(450, 74); context.rotate(.06); context.fillStyle = "rgba(199,185,226,.88)"; context.fillRect(-90, -24, 180, 58); context.restore(); }
   photoBox = { x: cardBox.x + 48, y: cardBox.y + 70, width: cardBox.w - 96, height: 610 };
   if (photoImage) drawImageCover(context, photoImage, photoBox.x, photoBox.y, photoBox.width, photoBox.height); else drawPlaceholder(context, photoBox);
@@ -865,6 +949,21 @@ function setupSettings() {
     state.creatorMode = false;
     if (!state.unlockedPets.includes(state.petId)) state.petId = state.unlockedPets[0] || 1;
     await persistState(); renderAll(); showToast("已回到正常解锁进度");
+  });
+  byId("exit-app-button").addEventListener("click", async () => {
+    if (!desktop?.quitApp) {
+      showToast("网页版请直接关闭浏览器标签页");
+      return;
+    }
+    await desktop.quitApp();
+  });
+  byId("reset-app-button").addEventListener("click", async () => {
+    const confirmed = window.confirm("重置后会清空日程、纯牛奶、解锁内容、专注记录和设置，并重新进入三颗蛋的领养流程。\n\n确定继续吗？");
+    if (!confirmed) return;
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem("an-egg-state");
+    if (desktop?.resetApp) await desktop.resetApp();
+    window.location.reload();
   });
 }
 

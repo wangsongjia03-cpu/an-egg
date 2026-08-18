@@ -42,11 +42,35 @@ for (const relative of ["docs/demo/app.js", "docs/demo/vocab.js", "desktop/main.
 }
 
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, "desktop/package.json"), "utf8"));
-if (packageJson.version !== "1.1.0") problems.push(`桌面版版本号应为 1.1.0，当前 ${packageJson.version}`);
+if (packageJson.version !== "1.2.0") problems.push(`桌面版版本号应为 1.2.0，当前 ${packageJson.version}`);
+
+const appSource = fs.readFileSync(path.join(root, "docs/demo/app.js"), "utf8");
+const mainSource = fs.readFileSync(path.join(root, "desktop/main.cjs"), "utf8");
+const preloadSource = fs.readFileSync(path.join(root, "desktop/preload.cjs"), "utf8");
+const indexSource = fs.readFileSync(path.join(root, "docs/demo/index.html"), "utf8");
+
+const quoteCount = (appSource.match(/"source":\s*"《/g) || []).length;
+if (quoteCount !== 76) problems.push(`歌词语录应为 76 条，当前 ${quoteCount} 条`);
+
+const featureChecks = [
+  [appSource, '{ id: "cream", label: "奶白色"', "奶白色领养蛋"],
+  [appSource, '{ id: "yellow", label: "淡黄色"', "淡黄色领养蛋"],
+  [appSource, '{ id: "purple", label: "淡紫色"', "淡紫色领养蛋"],
+  [appSource, "setupAdoption", "三颗蛋领养流程"],
+  [indexSource, 'id="exit-app-button"', "完全退出按钮"],
+  [indexSource, 'id="reset-app-button"', "重置按钮"],
+  [mainSource, 'ipcMain.handle("app:quit"', "退出 IPC"],
+  [mainSource, 'ipcMain.handle("app:reset"', "重置 IPC"],
+  [preloadSource, 'quitApp:', "退出桥接"],
+  [preloadSource, 'resetApp:', "重置桥接"],
+];
+for (const [source, signature, feature] of featureChecks) {
+  if (!source.includes(signature)) problems.push(`缺少功能：${feature}`);
+}
 
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
 
-console.log(`An Egg 源码检查通过：${counts.pets} 个角色，${counts.food} 种食物，${counts.props} 个道具，${counts.records} 张唱片。`);
+console.log(`An Egg 源码检查通过：${counts.pets} 个角色，${counts.food} 种食物，${counts.props} 个道具，${counts.records} 张唱片，${quoteCount} 条歌词语录。`);

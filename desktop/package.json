@@ -1,6 +1,6 @@
 {
   "name": "an-egg-desktop",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "An Egg · 领养一颗蛋 — Windows 11 桌面宠物",
   "author": "An Egg",
   "license": "UNLICENSED",
@@ -19,6 +19,7 @@
     "appId": "studio.anegg.desktop",
     "productName": "An Egg",
     "asar": true,
+    "electronDist": "node_modules/electron/dist",
     "directories": {
       "output": "release"
     },

@@ -8,6 +8,8 @@ contextBridge.exposeInMainWorld("anEgg", {
   setAutoLaunch: (enabled) => ipcRenderer.invoke("settings:auto-launch", enabled),
   setAlwaysOnTop: (enabled) => ipcRenderer.invoke("settings:always-on-top", enabled),
   setPetSize: (sizeName) => ipcRenderer.invoke("settings:pet-size", sizeName),
+  resetApp: () => ipcRenderer.invoke("app:reset"),
+  quitApp: () => ipcRenderer.invoke("app:quit"),
   saveImage: (dataUrl) => ipcRenderer.invoke("image:save", dataUrl),
   openPanel: () => ipcRenderer.send("window:open-panel"),
   showPet: () => ipcRenderer.send("window:show-pet"),

@@ -33,6 +33,7 @@ let panelWindow = null;
 let tray = null;
 let state = structuredClone(DEFAULT_STATE);
 let isQuitting = false;
+let isClosePromptOpen = false;
 let dragSession = null;
 let reminderTimer = null;
 
@@ -199,7 +200,30 @@ function createPanelWindow(show = true) {
   });
   panelWindow.loadFile(resourcePath("demo", "index.html"));
   panelWindow.once("ready-to-show", () => { if (show) panelWindow?.show(); });
-  panelWindow.on("close", (event) => { if (!isQuitting) { event.preventDefault(); panelWindow.hide(); } });
+  panelWindow.on("close", (event) => {
+    if (isQuitting) return;
+    event.preventDefault();
+    if (isClosePromptOpen) return;
+    isClosePromptOpen = true;
+    dialog.showMessageBox(panelWindow, {
+      type: "question",
+      title: "关闭 An Egg",
+      message: "要完全退出 An Egg 吗？",
+      detail: "选择“留在托盘”后，日程提醒和桌宠会继续运行。",
+      buttons: ["完全退出", "留在托盘", "取消"],
+      defaultId: 0,
+      cancelId: 2,
+      noLink: true,
+    }).then(({ response }) => {
+      isClosePromptOpen = false;
+      if (response === 0) {
+        isQuitting = true;
+        app.quit();
+      } else if (response === 1) {
+        panelWindow?.hide();
+      }
+    }).catch(() => { isClosePromptOpen = false; });
+  });
   panelWindow.on("closed", () => { panelWindow = null; });
   return panelWindow;
 }
@@ -251,6 +275,23 @@ function setAutoLaunch(enabled) {
   return state.settings.autoLaunch;
 }
 
+function resetApplication() {
+  state = structuredClone(DEFAULT_STATE);
+  app.setLoginItemSettings({ openAtLogin: false });
+  const size = currentPetSize();
+  const position = clampPetPosition(null, size);
+  state.petPosition = position;
+  writeState();
+  if (petWindow && !petWindow.isDestroyed()) {
+    petWindow.setAlwaysOnTop(true, "floating");
+    petWindow.setBounds({ ...position, ...size }, true);
+    petWindow.webContents.reload();
+  }
+  broadcastState();
+  refreshTray();
+  return structuredClone(state);
+}
+
 function checkReminders() {
   const now = Date.now();
   let changed = false;
@@ -279,6 +320,12 @@ function registerIpc() {
     writeState(); broadcastState(); return state.settings.alwaysOnTop;
   });
   ipcMain.handle("settings:pet-size", (_event, sizeName) => resizePetWindow(sizeName));
+  ipcMain.handle("app:reset", () => resetApplication());
+  ipcMain.handle("app:quit", () => {
+    isQuitting = true;
+    setImmediate(() => app.quit());
+    return true;
+  });
   ipcMain.handle("image:save", async (_event, dataUrl) => {
     const result = await dialog.showSaveDialog(panelWindow ?? undefined, {
       title: "保存 An Egg 纪念卡",
