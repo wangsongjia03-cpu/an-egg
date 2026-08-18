@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>An Egg 桌宠</title>
+    <link rel="stylesheet" href="./pet.css" />
+  </head>
+  <body>
+    <div id="pet-root" class="pet-root">
+      <div id="pet-bubble" class="pet-bubble" data-interactive role="status">我会待在这里陪你。</div>
+      <div id="desktop-pet" class="desktop-pet" data-interactive role="button" tabindex="0" aria-label="拖动或点击桌面宠物">
+        <img id="desktop-pet-image" src="./assets/pets/pet-1.png" alt="你的 An Egg 桌面宠物" draggable="false" />
+      </div>
+      <div class="pet-shadow" aria-hidden="true"></div>
+    </div>
+    <script src="./pet.js"></script>
+  </body>
+</html>

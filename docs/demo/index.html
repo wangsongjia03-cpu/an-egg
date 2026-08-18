@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e7" />
+    <meta name="description" content="An Egg · 领养一颗蛋。桌面陪伴、日程、专注、学习与纪念卡。" />
+    <title>An Egg · 领养一颗蛋</title>
+    <link rel="icon" href="../assets/brand/an-egg-app-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="paper-noise" aria-hidden="true"></div>
+
+    <section id="onboarding" class="onboarding" hidden>
+      <div class="onboarding-card" role="dialog" aria-modal="true" aria-labelledby="adopt-title">
+        <p class="eyebrow">AN EGG / HELLO</p>
+        <h1 id="adopt-title">领养一颗蛋</h1>
+        <p class="onboarding-copy">三颗蛋里藏着三个随机伙伴。选一颗，听听它的回应。</p>
+        <div id="egg-choices" class="egg-choices" role="radiogroup" aria-label="选择一颗蛋"></div>
+        <button id="adopt-button" class="primary-button adopt-button" type="button" disabled>敲一敲这颗蛋</button>
+        <div id="hatch-reveal" class="hatch-reveal" hidden>
+          <span class="shell shell-left" aria-hidden="true"></span>
+          <img id="hatched-pet" alt="刚刚孵化的宠物" />
+          <span class="shell shell-right" aria-hidden="true"></span>
+          <p id="hatch-message">你好，今天开始一起生活吧。</p>
+          <button id="enter-app-button" class="primary-button" type="button">一起去蛋岛</button>
+        </div>
+        <p class="tiny-note">cream · pale yellow · pale purple</p>
+      </div>
+    </section>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" type="button" data-nav="today" aria-label="返回今天">
+          <img src="../assets/brand/an-egg-app-icon.png" alt="" />
+          <span><strong>An Egg</strong><small>领养一颗蛋</small></span>
+        </button>
+        <nav class="main-nav" aria-label="主要功能">
+          <button class="nav-button is-active" type="button" data-view="today">今天</button>
+          <button class="nav-button" type="button" data-view="island">蛋岛</button>
+          <button class="nav-button" type="button" data-view="study">学习</button>
+          <button class="nav-button" type="button" data-view="polaroid">纪念</button>
+          <button class="nav-button" type="button" data-view="settings">我的蛋</button>
+        </nav>
+        <div class="milk-meter" title="完成小事、专注和词汇闯关可以获得纯牛奶">
+          <span class="milk-drop" aria-hidden="true">◒</span>
+          <strong id="milk-balance">30</strong>
+          <small>纯牛奶</small>
+        </div>
+      </header>
+
+      <main>
+        <section id="view-today" class="view is-active" aria-labelledby="today-title">
+          <div class="today-hero">
+            <div class="hero-copy">
+              <p class="eyebrow">AN EGG DAILY</p>
+              <h1 id="today-title">今天，<br />孵化一点点。</h1>
+              <p id="daily-quote" class="hero-note">有花就开。</p>
+              <small id="daily-quote-source" class="quote-source">《纯妹妹》</small>
+              <svg class="scribble-arrow" viewBox="0 0 180 90" aria-hidden="true"><path d="M8 18 C60 8 108 30 139 58 C146 64 154 66 166 65"/><path d="M150 53 L168 65 L151 76"/></svg>
+            </div>
+
+            <div id="pet-stage" class="pet-stage" aria-label="你的电子宠物互动区域">
+              <div id="speech-bubble" class="speech-bubble" role="status">早上好，今天也一起慢慢来。</div>
+              <div id="stage-pet" class="stage-pet" role="button" tabindex="0" aria-label="点击或拖动宠物">
+                <img id="stage-pet-image" src="../assets/pets/pet-1.png" alt="领养的电子宠物" draggable="false" />
+              </div>
+              <div class="stage-ground" aria-hidden="true"></div>
+              <p class="drag-note">按住我，可以拖动</p>
+            </div>
+
+            <div class="mood-panel" aria-labelledby="mood-title">
+              <p id="mood-title">今天感觉怎么样？</p>
+              <div class="mood-buttons">
+                <button type="button" data-mood="tired">有点累</button>
+                <button type="button" data-mood="anxious">有点慌</button>
+                <button type="button" data-mood="happy">很开心</button>
+              </div>
+              <span class="hand-note">告诉我吧 ↗</span>
+            </div>
+          </div>
+
+          <section class="task-section" aria-labelledby="task-title">
+            <div class="section-heading">
+              <div><p class="eyebrow">TODAY'S LITTLE THINGS</p><h2 id="task-title">今天想孵化什么？</h2></div>
+              <div class="hatch-count"><span>今天已孵化</span><strong id="complete-count">0</strong><small>件小事</small></div>
+            </div>
+            <form id="task-form" class="task-form">
+              <label><span>事项</span><input id="task-title-input" name="title" maxlength="40" placeholder="例如：交智能传播作业" required /></label>
+              <label><span>日期</span><input id="task-date-input" name="date" type="date" required /></label>
+              <label><span>时间</span><input id="task-time-input" name="time" type="time" required /></label>
+              <button class="primary-button" type="submit">放进蛋里</button>
+            </form>
+            <p class="task-form-note">可以连续放入多件小事 · 当前 <strong id="task-total-count">0</strong> 件</p>
+            <div id="task-list" class="task-list" aria-live="polite"></div>
+          </section>
+        </section>
+
+        <section id="view-island" class="view" aria-labelledby="island-title" hidden>
+          <div class="page-heading island-heading">
+            <div><p class="eyebrow">WELCOME TO</p><h1 id="island-title">蛋岛</h1></div>
+            <p>陪它吃点东西，拿一件道具玩。已经兑换的物品会永久留在背包里。</p>
+          </div>
+          <div class="island-layout">
+            <section class="island-scene-card" aria-label="蛋岛互动场景">
+              <img class="island-background" src="../assets/island/egg-island.png" alt="花园、舞台和唱片角组成的蛋岛" />
+              <div id="island-message" class="island-message">今天想在岛上做什么？</div>
+              <img id="island-pet" class="island-pet" src="../assets/pets/pet-1.png" alt="岛上的宠物" />
+              <img id="island-item-effect" class="island-item-effect" alt="正在使用的物品" hidden />
+              <div id="island-particles" class="island-particles" aria-hidden="true"></div>
+            </section>
+
+            <aside class="island-side">
+              <section class="record-wall">
+                <div class="wood-sign"><span>EGG RECORDS</span><small>唱片收藏墙</small></div>
+                <div id="record-grid" class="record-grid"></div>
+              </section>
+              <section class="inventory-panel">
+                <div class="inventory-heading"><div><p class="eyebrow">LITTLE BAG</p><h2>小背包</h2></div><span>永久拥有</span></div>
+                <div class="inventory-tabs" role="tablist">
+                  <button class="inventory-tab is-active" type="button" data-inventory-tab="food" role="tab" aria-selected="true">喂点吃的</button>
+                  <button class="inventory-tab" type="button" data-inventory-tab="prop" role="tab" aria-selected="false">拿来玩玩</button>
+                </div>
+                <div id="inventory-grid" class="inventory-grid"></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="view-study" class="view" aria-labelledby="study-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">HATCH WITH ME</p><h1 id="study-title">专注，也是一种孵化。</h1></div>
+            <p>完成一段专注，或闯过一关词汇，都能得到纯牛奶。</p>
+          </div>
+          <div class="study-tabs" role="tablist">
+            <button class="study-tab is-active" type="button" data-study-tab="focus" role="tab" aria-selected="true">专注孵化</button>
+            <button class="study-tab" type="button" data-study-tab="vocab" role="tab" aria-selected="false">六级词汇连线</button>
+          </div>
+
+          <section id="study-focus" class="study-panel focus-panel">
+            <div class="focus-copy">
+              <p class="eyebrow">FOCUS & HATCH</p>
+              <h2>把时间放进蛋里。</h2>
+              <label class="focus-task-label"><span>这次想专注什么？</span><input id="focus-task-input" maxlength="32" placeholder="例如：修改作业展示稿" /></label>
+              <div class="duration-options" role="radiogroup" aria-label="选择专注时长">
+                <button type="button" data-duration="10">10 分钟<small>+5 纯牛奶</small></button>
+                <button class="is-selected" type="button" data-duration="25">25 分钟<small>+15 纯牛奶</small></button>
+                <button type="button" data-duration="45">45 分钟<small>+25 纯牛奶</small></button>
+              </div>
+              <div class="focus-actions">
+                <button id="focus-start" class="primary-button" type="button">开始孵化</button>
+                <button id="focus-reset" class="line-button" type="button">重新开始</button>
+              </div>
+              <p id="focus-status" class="focus-status">选择一段时间，让它陪你安静坐一会儿。</p>
+            </div>
+            <div class="focus-visual">
+              <div id="focus-egg" class="focus-egg"><span class="focus-crack"></span><img id="focus-pet" src="../assets/pets/pet-1.png" alt="陪你专注的宠物" /></div>
+              <strong id="focus-time">25:00</strong>
+              <span id="focus-label">准备孵化</span>
+            </div>
+          </section>
+
+          <section id="study-vocab" class="study-panel vocab-panel" hidden>
+            <div class="vocab-toolbar">
+              <div><p class="eyebrow">CET-6 MINI GAME</p><h2>把单词和意思牵在一起。</h2></div>
+              <label><span>关卡</span><select id="vocab-level-select" aria-label="选择词汇关卡"></select></label>
+            </div>
+            <p class="vocab-note">每关 5 词。首次通关 +8，重复练习 +1。词表为课程演示用常见词汇，并非官方完整词表。</p>
+            <div id="vocab-board" class="vocab-board">
+              <svg id="vocab-lines" class="vocab-lines" aria-hidden="true"></svg>
+              <div id="vocab-english" class="vocab-column"></div>
+              <div class="vocab-center"><span>match</span><small id="vocab-progress">0 / 5</small></div>
+              <div id="vocab-chinese" class="vocab-column"></div>
+            </div>
+            <div class="vocab-actions"><button id="vocab-restart" class="line-button" type="button">重新洗牌</button><p id="vocab-feedback" role="status">先点一个英文，再点它的中文意思。</p></div>
+          </section>
+        </section>
+
+        <section id="view-polaroid" class="view" aria-labelledby="polaroid-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">AN EGG MEMORY</p><h1 id="polaroid-title">把今天，留在蛋壳里。</h1></div>
+            <p>上传照片，选择相框、宠物角标和文字。导出时会自动避开重叠区域。</p>
+          </div>
+          <div class="polaroid-workspace">
+            <div class="canvas-wrap"><canvas id="polaroid-canvas" width="900" height="1100" aria-label="纪念卡预览"></canvas><p class="canvas-caption">实时预览 · 导出 900 × 1100 px</p></div>
+            <div class="editor-controls">
+              <section class="control-group"><span class="control-index">01</span><h2>放入照片</h2><label class="upload-button"><input id="photo-input" type="file" accept="image/*"/><span>选择一张照片</span></label></section>
+              <section class="control-group"><span class="control-index">02</span><h2>选择版式</h2><div class="frame-options" role="radiogroup"><button class="frame-option is-selected" type="button" data-frame="1"><span>唱片</span></button><button class="frame-option" type="button" data-frame="2"><span>胶带</span></button><button class="frame-option" type="button" data-frame="3"><span>星星</span></button></div></section>
+              <section class="control-group"><span class="control-index">03</span><h2>宠物角标</h2><div id="polaroid-pets" class="pet-options" role="radiogroup"></div></section>
+              <section class="control-group"><span class="control-index">04</span><h2>写一句话</h2><label class="caption-field"><span>最多 24 字</span><input id="caption-input" maxlength="24" value="今天也孵化了一点勇敢"/></label></section>
+              <button id="export-button" class="primary-button export-button" type="button">导出 PNG 纪念卡</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">MY LITTLE EGG</p><h1 id="settings-title">我们的收藏，慢慢长大。</h1></div>
+            <p>解锁新角色，调整桌面陪伴。创作者兑换码可以临时打开全部内容。</p>
+          </div>
+          <div class="settings-grid">
+            <section class="settings-card pet-collection-card">
+              <div class="settings-heading"><div><span class="control-index">01</span><h2>角色图鉴</h2></div><span id="pet-unlock-count">1 / 9</span></div>
+              <p>初始伙伴已经属于你。其余角色可用纯牛奶永久解锁。</p>
+              <div id="settings-pets" class="collection-grid" role="radiogroup" aria-label="角色图鉴"></div>
+            </section>
+            <section class="settings-card desktop-settings">
+              <span class="control-index">02</span><h2>桌面陪伴</h2>
+              <label class="switch-row"><span><strong>开机自动启动</strong><small>登录 Windows 后显示桌宠</small></span><input id="auto-launch-toggle" type="checkbox"/></label>
+              <label class="switch-row"><span><strong>始终在最上层</strong><small>让宠物待在其他窗口上方</small></span><input id="always-on-top-toggle" type="checkbox"/></label>
+              <label class="select-row"><span><strong>桌宠大小</strong><small>默认约 3–4 个桌面图标高</small></span><select id="pet-size-select"><option value="small">小小一只</option><option value="medium">稍微大些</option></select></label>
+              <p id="desktop-note" class="desktop-note">网页版中会保存设置；Windows 版会同步桌宠窗口。</p>
+            </section>
+            <section class="settings-card creator-card">
+              <span class="control-index">03</span><h2>创作者通行证</h2><p>输入兑换码后，全部角色和物品可直接试用。关闭后仍回到正常解锁进度。</p>
+              <form id="creator-form" class="creator-form"><input id="creator-code" type="password" autocomplete="off" placeholder="输入兑换码"/><button class="line-button" type="submit">验证</button></form>
+              <div class="creator-status"><span id="creator-status-dot"></span><strong id="creator-status-text">未开启</strong><button id="creator-exit" type="button" hidden>退出通行证</button></div>
+            </section>
+            <section class="settings-card milk-history-card">
+              <span class="control-index">04</span><h2>纯牛奶小账本</h2><div id="milk-history" class="milk-history"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer><span>AN EGG · 领养一颗蛋</span><p>所有进度保存在本机 · Windows 11</p><span id="footer-date"></span></footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./vocab.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

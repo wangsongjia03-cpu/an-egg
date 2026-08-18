@@ -1,0 +1,81 @@
+{
+  "name": "an-egg-desktop",
+  "version": "1.1.0",
+  "description": "An Egg · 领养一颗蛋 — Windows 11 桌面宠物",
+  "author": "An Egg",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-builder --win --dir",
+    "dist:win": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "43.4.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "studio.anegg.desktop",
+    "productName": "An Egg",
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../docs/demo",
+        "to": "demo"
+      },
+      {
+        "from": "../docs/assets",
+        "to": "assets"
+      },
+      {
+        "from": "build/an-egg-tray.ico",
+        "to": "an-egg-tray.ico"
+      },
+      {
+        "from": "build/an-egg.ico",
+        "to": "an-egg.ico"
+      }
+    ],
+    "win": {
+      "icon": "build/an-egg.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "An-Egg-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "An Egg",
+      "installerIcon": "build/an-egg.ico",
+      "uninstallerIcon": "build/an-egg.ico"
+    },
+    "portable": {
+      "artifactName": "An-Egg-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}
