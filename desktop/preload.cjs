@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld("anEgg", {
   openPanel: () => ipcRenderer.send("window:open-panel"),
   showPet: () => ipcRenderer.send("window:show-pet"),
   setClickThrough: (ignore) => ipcRenderer.send("window:click-through", ignore),
+  getCursorDirection: () => ipcRenderer.invoke("pet:cursor-direction"),
   celebrate: (message) => ipcRenderer.send("pet:celebrate", message),
   startDrag: (x, y) => ipcRenderer.send("pet:drag-start", { x, y }),
   moveDrag: (x, y) => ipcRenderer.send("pet:drag-move", { x, y }),

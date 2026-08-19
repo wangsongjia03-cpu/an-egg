@@ -10,6 +10,22 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <section id="app-splash" class="app-splash" aria-label="An Egg 正在启动">
+      <div class="splash-content">
+        <div class="splash-mark" aria-hidden="true">
+          <span class="splash-spark splash-spark-one">✦</span>
+          <div class="splash-egg">
+            <svg class="splash-crack" viewBox="0 0 90 128">
+              <path d="M48 16 L37 43 L51 55 L36 78 L51 91 L43 114" />
+            </svg>
+          </div>
+          <span class="splash-spark splash-spark-two">·</span>
+        </div>
+        <strong>AN EGG</strong>
+        <small>今天，也在慢慢破壳。</small>
+      </div>
+    </section>
+
     <div class="paper-noise" aria-hidden="true"></div>
 
     <section id="onboarding" class="onboarding" hidden>
@@ -48,6 +64,7 @@
           <strong id="milk-balance">30</strong>
           <small>纯牛奶</small>
         </div>
+        <button id="music-toggle" class="music-toggle" type="button" aria-label="播放蛋岛轻音乐" aria-pressed="false" title="播放 / 暂停轻音乐">♫</button>
       </header>
 
       <main>
@@ -56,9 +73,6 @@
             <div class="hero-copy">
               <p class="eyebrow">AN EGG DAILY</p>
               <h1 id="today-title">今天，<br />孵化一点点。</h1>
-              <p id="daily-quote" class="hero-note">有花就开。</p>
-              <small id="daily-quote-source" class="quote-source">《纯妹妹》</small>
-              <svg class="scribble-arrow" viewBox="0 0 180 90" aria-hidden="true"><path d="M8 18 C60 8 108 30 139 58 C146 64 154 66 166 65"/><path d="M150 53 L168 65 L151 76"/></svg>
             </div>
 
             <div id="pet-stage" class="pet-stage" aria-label="你的电子宠物互动区域">

@@ -320,6 +320,18 @@ function registerIpc() {
     writeState(); broadcastState(); return state.settings.alwaysOnTop;
   });
   ipcMain.handle("settings:pet-size", (_event, sizeName) => resizePetWindow(sizeName));
+  ipcMain.handle("pet:cursor-direction", () => {
+    if (!petWindow || petWindow.isDestroyed()) return { x: 0, y: 0 };
+    const cursor = screen.getCursorScreenPoint();
+    const bounds = petWindow.getBounds();
+    const centerX = bounds.x + bounds.width / 2;
+    const centerY = bounds.y + bounds.height / 2;
+    const clamp = (value) => Math.max(-1, Math.min(1, value));
+    return {
+      x: clamp((cursor.x - centerX) / 360),
+      y: clamp((cursor.y - centerY) / 280),
+    };
+  });
   ipcMain.handle("app:reset", () => resetApplication());
   ipcMain.handle("app:quit", () => {
     isQuitting = true;

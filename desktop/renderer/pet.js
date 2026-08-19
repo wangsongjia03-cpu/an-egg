@@ -33,6 +33,7 @@ const phrases = [
 let state = null;
 let drag = null;
 let bubbleTimer = null;
+let gazePending = false;
 
 function showBubble(message, celebrate = false) {
   bubble.textContent = message;
@@ -43,6 +44,32 @@ function showBubble(message, celebrate = false) {
     pet.classList.remove("is-celebrating");
     requestAnimationFrame(() => pet.classList.add("is-celebrating"));
     setTimeout(() => pet.classList.remove("is-celebrating"), 700);
+  }
+}
+
+function playGreeting() {
+  pet.classList.remove("is-greeting");
+  void pet.offsetWidth;
+  pet.classList.add("is-greeting");
+  window.setTimeout(() => pet.classList.remove("is-greeting"), 760);
+}
+
+async function updateGaze() {
+  if (drag || gazePending || !api.getCursorDirection) return;
+  gazePending = true;
+  try {
+    const direction = await api.getCursorDirection();
+    const x = Math.max(-1, Math.min(1, Number(direction?.x) || 0));
+    const y = Math.max(-1, Math.min(1, Number(direction?.y) || 0));
+    pet.style.setProperty("--look-x", `${(x * 5).toFixed(1)}px`);
+    pet.style.setProperty("--look-y", `${(y * 2.5).toFixed(1)}px`);
+    pet.style.setProperty("--look-rotate", `${(x * 2.2).toFixed(1)}deg`);
+  } catch {
+    pet.style.setProperty("--look-x", "0px");
+    pet.style.setProperty("--look-y", "0px");
+    pet.style.setProperty("--look-rotate", "0deg");
+  } finally {
+    gazePending = false;
   }
 }
 
@@ -60,6 +87,7 @@ function render(nextState) {
 
 pet.addEventListener("pointerdown", (event) => {
   drag = { pointerId: event.pointerId, x: event.screenX, y: event.screenY, moved: false };
+  pet.classList.add("is-grabbed");
   pet.setPointerCapture(event.pointerId);
   api.setClickThrough(false);
   api.startDrag(event.screenX, event.screenY);
@@ -68,7 +96,10 @@ pet.addEventListener("pointerdown", (event) => {
 pet.addEventListener("pointermove", (event) => {
   if (!drag) return;
   if (Math.hypot(event.screenX - drag.x, event.screenY - drag.y) > 5) drag.moved = true;
-  if (drag.moved) api.moveDrag(event.screenX, event.screenY);
+  if (drag.moved) {
+    pet.classList.add("is-running");
+    api.moveDrag(event.screenX, event.screenY);
+  }
 });
 
 function endDrag() {
@@ -76,8 +107,12 @@ function endDrag() {
   const moved = drag.moved;
   pet.releasePointerCapture?.(drag.pointerId);
   drag = null;
+  pet.classList.remove("is-grabbed", "is-running");
   api.endDrag();
-  if (!moved) showBubble(phrases[Math.floor(Math.random() * phrases.length)], true);
+  if (!moved) {
+    playGreeting();
+    showBubble(phrases[Math.floor(Math.random() * phrases.length)], false);
+  }
 }
 
 pet.addEventListener("pointerup", endDrag);
@@ -90,7 +125,8 @@ pet.addEventListener("contextmenu", (event) => {
 pet.addEventListener("keydown", (event) => {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
-    showBubble(phrases[Math.floor(Math.random() * phrases.length)], true);
+    playGreeting();
+    showBubble(phrases[Math.floor(Math.random() * phrases.length)], false);
   }
 });
 
@@ -108,3 +144,5 @@ api.onReminder((message) => showBubble(message, true));
 api.onCelebrate((message) => showBubble(message, true));
 
 api.getState().then(render);
+window.setInterval(() => { void updateGaze(); }, 90);
+void updateGaze();

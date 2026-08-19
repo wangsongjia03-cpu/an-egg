@@ -270,6 +270,87 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3000);
 }
 
+function setupSplash() {
+  const splash = byId("app-splash");
+  if (!splash) return;
+  window.setTimeout(() => {
+    splash.classList.add("is-leaving");
+    window.setTimeout(() => splash.remove(), 360);
+  }, 1450);
+}
+
+function setupAmbientMusic() {
+  const button = byId("music-toggle");
+  if (!button) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) {
+    button.disabled = true;
+    button.title = "当前环境暂不支持轻音乐";
+    return;
+  }
+
+  const notes = [261.63, 329.63, 392, 440, 392, 329.63];
+  let context = null;
+  let master = null;
+  let timer = null;
+  let noteIndex = 0;
+
+  const playNote = () => {
+    if (!context || !master) return;
+    const now = context.currentTime;
+    const oscillator = context.createOscillator();
+    const envelope = context.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(notes[noteIndex % notes.length], now);
+    noteIndex += 1;
+    envelope.gain.setValueAtTime(0.0001, now);
+    envelope.gain.exponentialRampToValueAtTime(0.22, now + 0.08);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+    oscillator.connect(envelope);
+    envelope.connect(master);
+    oscillator.start(now);
+    oscillator.stop(now + 1.1);
+  };
+
+  const setButtonState = (playing) => {
+    button.classList.toggle("is-playing", playing);
+    button.setAttribute("aria-pressed", String(playing));
+    button.setAttribute("aria-label", playing ? "暂停蛋岛轻音乐" : "播放蛋岛轻音乐");
+  };
+
+  const stop = async () => {
+    if (timer) window.clearInterval(timer);
+    timer = null;
+    setButtonState(false);
+    const closingContext = context;
+    context = null;
+    master = null;
+    if (closingContext && closingContext.state !== "closed") await closingContext.close();
+  };
+
+  const start = async () => {
+    context = new AudioContextClass();
+    master = context.createGain();
+    master.gain.value = 0.035;
+    master.connect(context.destination);
+    await context.resume();
+    playNote();
+    timer = window.setInterval(playNote, 1250);
+    setButtonState(true);
+  };
+
+  button.addEventListener("click", async () => {
+    try {
+      if (timer) await stop();
+      else await start();
+    } catch {
+      await stop();
+      showToast("轻音乐暂时没有播放成功");
+    }
+  });
+  window.addEventListener("beforeunload", () => { void stop(); }, { once: true });
+}
+
 function pick(list) {
   return list[Math.floor(Math.random() * list.length)];
 }
@@ -403,8 +484,10 @@ function renderDailyQuote() {
   const start = new Date(new Date().getFullYear(), 0, 0);
   const day = Math.floor((new Date() - start) / 86400000);
   const quote = QUOTES[day % QUOTES.length];
-  byId("daily-quote").textContent = quote.text;
-  byId("daily-quote-source").textContent = quote.source;
+  const quoteText = byId("daily-quote");
+  const quoteSource = byId("daily-quote-source");
+  if (quoteText) quoteText.textContent = quote.text;
+  if (quoteSource) quoteSource.textContent = quote.source;
 }
 
 function renderPetEverywhere() {
@@ -1004,9 +1087,10 @@ function setupDates() {
 }
 
 async function bootstrap() {
+  setupSplash();
   state = await loadState();
   selectedPolaroidPet = state.petId;
-  setupDates(); setupNavigation(); setupAdoption(); setupPetInteraction(); setupTasks(); setupIsland(); setupStudy(); setupPolaroid(); setupSettings();
+  setupDates(); setupAmbientMusic(); setupNavigation(); setupAdoption(); setupPetInteraction(); setupTasks(); setupIsland(); setupStudy(); setupPolaroid(); setupSettings();
   reconcileFocus(); renderAll(); checkBrowserReminders();
   window.addEventListener("resize", () => { if (studyTab === "vocab") drawVocabLines(); });
   if (desktop) {
